@@ -25,6 +25,26 @@ chmod +x /usr/local/bin/docker-compose
 DEFAULT_FORWARD_POLICY="ACCEPT"
 ```
 
+### (optional) Switch to overlay
+
+This isn't necessary, but if you want, here's how to do it.
+
+```bash
+systemctl stop docker
+rm -rf /var/lib/docker
+
+mkdir /etc/systemd/system/docker.service.d
+cd /etc/systemd/system/docker.service.d
+vi storage.conf  
+
+# add the startup option which rewrites the ExecStart with options similar to /lib/systemd/system/docker.service 
+[Service]
+ExecStart=
+ExecStart=/usr/bin/docker daemon -H fd:// --storage-driver=overlay
+
+sudo systemctl daemon-reload
+```
+
 ## OSX
 
 ### virtualbox install
